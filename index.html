@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Arcade — Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">ARCADE</span>
+        <h1>NEON <span>TIC-TAC-TOE</span></h1>
+      </div>
+      <div class="hud-strip">
+        <div class="hud-card">
+          <span class="hud-label">TURN</span>
+          <span class="hud-value" id="hudTurn">X</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">SESSION (X / O / D)</span>
+          <span class="hud-value" id="hudSession">0 / 0 / 0</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">STREAK</span>
+          <span class="hud-value" id="hudStreak">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left Panel: Controls, Mode, Maps, Themes -->
+      <aside class="panel controls-panel">
+        <section class="control-group">
+          <h2>Game Mode</h2>
+          <div class="segmented" id="modeSelector">
+            <button class="seg-btn active" data-mode="pvp">2 Players</button>
+            <button class="seg-btn" data-mode="ai">vs AI</button>
+          </div>
+          <div class="ai-tier-wrap hidden" id="aiTierWrap">
+            <label class="sub-label">AI Difficulty</label>
+            <div class="segmented" id="aiTierSelector">
+              <button class="seg-btn" data-tier="casual">Casual</button>
+              <button class="seg-btn active" data-tier="smart">Smart</button>
+              <button class="seg-btn" data-tier="unbeatable">Unbeatable</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>Board Map</h2>
+          <div class="map-grid" id="mapSelector"></div>
+        </section>
+
+        <section class="control-group">
+          <h2>Marker Themes</h2>
+          <div class="theme-row">
+            <span class="sub-label">Player X Theme</span>
+            <div class="swatch-row" id="themeXSelector"></div>
+          </div>
+          <div class="theme-row">
+            <span class="sub-label">Player O Theme</span>
+            <div class="swatch-row" id="themeOSelector"></div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Stage: Board -->
+      <section class="panel stage-panel">
+        <div class="status-banner" id="statusBanner">Player X's Turn</div>
+        <div class="board-wrap">
+          <div class="board" id="gameBoard" aria-label="Tic-Tac-Toe Board"></div>
+        </div>
+        <div class="stage-actions">
+          <button class="btn btn-primary" id="newRoundBtn">New Round (R)</button>
+          <button class="btn btn-ghost" id="resetSessionBtn">Reset Session</button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Scoreboard -->
+      <aside class="panel scoreboard-panel">
+        <div class="panel-header">
+          <h2>Scoreboard</h2>
+          <select id="mapFilter" class="select-input" aria-label="Filter scoreboard by map">
+            <option value="all">All Maps</option>
+            <option value="classic3">Classic 3x3</option>
+            <option value="tactical4">Tactical 4x4</option>
+            <option value="fortress4">Fortress 4x4</option>
+            <option value="grand5">Grand 5x5</option>
+          </select>
+        </div>
+
+        <div class="player-tags">
+          <div class="tag-field">
+            <label for="tagX">Player X Tag</label>
+            <input type="text" id="tagX" maxlength="14" value="PLAYER X" />
+          </div>
+          <div class="tag-field">
+            <label for="tagO">Player O Tag</label>
+            <input type="text" id="tagO" maxlength="14" value="PLAYER O" />
+          </div>
+        </div>
+
+        <div class="leaderboard-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>W</th>
+                <th>L</th>
+                <th>Win%</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+              <tr>
+                <td colspan="5" class="empty-row">No matches recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="scoreboard-footer">
+          <button class="btn btn-danger" id="resetScoresBtn">Reset Scores</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
